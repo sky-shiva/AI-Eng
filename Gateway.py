@@ -11,7 +11,7 @@ def health_check():
     }
 
 # chat end point
-@app.post("/v1//chat")
+@app.post("/v1/chat")
 def send_msg(request:Chat):
     return{
         "status":"sucess",
