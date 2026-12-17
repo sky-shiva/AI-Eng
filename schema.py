@@ -1,7 +1,6 @@
-# chat schema
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 class Chat(BaseModel):
-    message:str
-    model:str
-
+    provider: str
+    model: str
+    message: str = Field(min_length=1)
