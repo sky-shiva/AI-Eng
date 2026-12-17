@@ -1,31 +1,24 @@
-
 import httpx
-
+from providers.base import BaseProvider
 
 OLLAMA_URL = "http://localhost:11434/api/chat"
 
 
-async def generate_response(model: str, message: str):
+class OllamaProvider(BaseProvider):
 
-    payload = {
-        "model": model,
-        "messages": [
-            {
-                "role": "user",
-                "content": message
-            }
-        ],
-        "stream": False
-    }
+    async def generate_response(self, model: str, message: str) -> str:
 
-    async with httpx.AsyncClient(timeout=120.0) as client:
-        response = await client.post(
-            OLLAMA_URL,
-            json=payload
-        )
+        payload = {
+            "model": model,
+            "messages": [
+                {"role": "user", "content": message}
+            ],
+            "stream": False
+        }
 
-        response.raise_for_status()
+        async with httpx.AsyncClient(timeout=120.0) as client:
+            response = await client.post(OLLAMA_URL, json=payload)
+            response.raise_for_status()
 
-        result = response.json()
-
-        return result["message"]["content"]
+            result = response.json()
+            return result["message"]["content"]
