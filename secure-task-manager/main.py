@@ -13,7 +13,7 @@ from sqlite3 import IntegrityError as SQLiteIntegrityError
 
 import jwt
 
-from database import get_db, create_tables
+from create_table import get_db, create_tables
 from schemas import UserRegister, UserLogin, TaskCreate, TaskUpdate
 from security import (
     hash_password,
