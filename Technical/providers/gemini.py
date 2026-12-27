@@ -1,7 +1,7 @@
 import os
 import httpx
 from dotenv import load_dotenv
-from providers.base import BaseProvider
+from Technical.providers.base import BaseProvider
 
 load_dotenv()
 

@@ -1,6 +1,6 @@
 
 import httpx
-from providers.base import BaseProvider
+from Technical.providers.base import BaseProvider
 
 OLLAMA_URL = "http://localhost:11434/api/chat"
 

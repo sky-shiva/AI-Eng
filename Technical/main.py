@@ -3,11 +3,11 @@ from uuid import uuid4
 
 from fastapi import FastAPI, HTTPException
 
-from schema import Chat
-from database.db import save_messages, get_messages
+from Technical.schema import Chat
+from Technical.database.db import save_messages, get_messages
 
-from providers.ollama import OllamaProvider
-from providers.gemini import GeminiProvider
+from Technical.providers.ollama import OllamaProvider
+from Technical.providers.gemini import GeminiProvider
 
 
 app = FastAPI()
